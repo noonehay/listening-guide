@@ -11,8 +11,8 @@
 <style>
 /* Layout: step list beside one animated stage; stacks on phones. Single dark look matching the dashboard. */
 :root {
-  --bg: #0f261f; --panel: #163329; --line: rgba(244, 239, 225, .14); --fg: #f4efe1; --muted: #a8b8ae;
-  --mustard: #d1bd19; --orange: #ff5200; --dim: #3c5a4f;
+  --bg: var(--w-bg); --panel: var(--w-card); --line: var(--w-line); --fg: var(--w-fg); --muted: var(--w-muted);
+  --mustard: var(--w-a1); --orange: var(--w-a2); --dim: var(--w-dim);
   --font: 'Quicksand', 'Segoe UI', system-ui, sans-serif;
   color-scheme: dark;
 }
@@ -28,14 +28,14 @@ ol.steps { list-style: none; margin: 0; padding: 0; display: flex; flex-directio
 .step .n { grid-row: span 2; width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid var(--dim); display: grid; place-items: center; font-weight: 700; font-size: 13px; color: var(--muted); }
 .step b { font-weight: 700; font-size: 16px; }
 .step span.t { color: var(--muted); font-size: 13.5px; display: none; }
-.step[aria-current="step"] { background: var(--panel); border-color: rgba(209, 189, 25, .5); }
-.step[aria-current="step"] .n { background: var(--mustard); border-color: var(--mustard); color: var(--bg); }
+.step[aria-current="step"] { background: var(--panel); border-color: var(--w-a1half); }
+.step[aria-current="step"] .n { background: var(--mustard); border-color: var(--mustard); color: var(--w-onA1); }
 .step[aria-current="step"] span.t { display: block; }
 .step:focus-visible, .ctl:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
 .stagebox { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 svg.stage { width: 100%; height: auto; display: block; }
 .bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-.ctl { font: inherit; font-weight: 600; font-size: 14px; color: var(--bg); background: var(--mustard); border: 0; border-radius: 999px; padding: 7px 16px; cursor: pointer; }
+.ctl { font: inherit; font-weight: 600; font-size: 14px; color: var(--w-onA1); background: var(--mustard); border: 0; border-radius: 999px; padding: 7px 16px; cursor: pointer; }
 .ctl.ghost { background: transparent; color: var(--fg); border: 1px solid var(--line); }
 .prog { flex: 1; min-width: 120px; height: 4px; background: var(--dim); border-radius: 2px; overflow: hidden; }
 .prog i { display: block; height: 100%; width: 0; background: var(--orange); }
@@ -47,7 +47,7 @@ svg.stage { width: 100%; height: auto; display: block; }
 .dot { transition: transform 1.1s cubic-bezier(.3, .7, .2, 1), opacity .8s ease, fill .6s ease; }
 .lbl { fill: var(--fg); font-family: var(--font); font-size: 14px; font-weight: 700; }
 .sub { fill: var(--muted); font-family: var(--font); font-size: 11.5px; font-weight: 500; }
-.box { fill: #1c3d32; stroke: var(--line); }
+.box { fill: var(--w-card2); stroke: var(--line); }
 .lane { font-family: var(--font); font-size: 10.5px; font-weight: 600; fill: var(--muted); }
 .lane.b { fill: var(--mustard); } .lane.c { fill: var(--orange); }
 .arrow { stroke: var(--dim); stroke-width: 2; fill: none; stroke-dasharray: 5 6; }
@@ -55,11 +55,12 @@ svg.stage { width: 100%; height: auto; display: block; }
 @keyframes flow { to { stroke-dashoffset: -22; } }
 @media (prefers-reduced-motion: reduce) { .dot, .layer { transition: none; } .on .arrow { animation: none; } }
 footer { color: var(--muted); font-size: 13px; }
-a.hl { color: var(--fg); text-decoration: none; font-weight: 600; padding: 0 3px; background: linear-gradient(transparent 50%, rgba(209, 189, 25, .35) 50%, rgba(209, 189, 25, .35) 90%, transparent 90%); }
-a.hl:hover { background: rgba(209, 189, 25, .35); }
-.step[aria-current="step"] b { background: linear-gradient(transparent 50%, rgba(255, 82, 0, .6) 50%, rgba(255, 82, 0, .6) 90%, transparent 90%); padding: 0 3px; justify-self: start; }
+a.hl { color: var(--fg); text-decoration: none; font-weight: 600; padding: 0 3px; background: linear-gradient(transparent 50%, var(--w-a1hl) 50%, var(--w-a1hl) 90%, transparent 90%); }
+a.hl:hover { background: var(--w-a1hl); }
+.step[aria-current="step"] b { background: linear-gradient(transparent 50%, var(--w-a2hl) 50%, var(--w-a2hl) 90%, transparent 90%); padding: 0 3px; justify-self: start; }
 .step[aria-current="step"] { border-color: var(--line); }
 </style>
+<!--WADA-THEME-START--><meta name="theme-color" content="#0f261f"><style>:root{--w-bg:#0f261f;--w-card:#1c322b;--w-card2:#253932;--w-fg:#e8e7e0;--w-muted:#9aa19a;--w-dim:#475851;--w-page:#0b1b16;--w-a1:#d1bd19;--w-a2:#ff5200;--w-a3:#e8880c;--w-onA2:#0f261f;--w-onA1:#0f261f;--w-line:rgba(232, 231, 224, .14);--w-line2:rgba(232, 231, 224, .2);--w-a1hl:rgba(209, 189, 25, .35);--w-a1half:rgba(209, 189, 25, .5);--w-a1faint:rgba(209, 189, 25, .12);--w-a2hl:rgba(255, 82, 0, .6);--w-a3hl:rgba(232, 136, 12, .4);--w-fghl:rgba(232, 231, 224, .3);--w-p0:#d1bd19;--w-p1:#ff5200;--w-p2:#ced0c9;--w-p3:#e8880c;--w-p4:#ab430b;--w-p5:#8d881b;--w-p6:#9aa19a;--w-p7:#9c6513;--w-p8:#475851;--w-p9:#e8880c;color-scheme:dark}.wada-credit{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:18px 0 0;font-size:12px;color:var(--w-muted)}.wada-credit i{display:inline-block;width:14px;height:14px;border-radius:3px;border:1px solid var(--w-line)}.wada-credit a{color:inherit}</style><script>window.WC={"bg": "#0f261f", "card": "#1c322b", "card2": "#253932", "fg": "#e8e7e0", "muted": "#9aa19a", "dim": "#475851", "page": "#0b1b16", "a1": "#d1bd19", "a2": "#ff5200", "a3": "#e8880c", "onA2": "#0f261f", "onA1": "#0f261f", "line": "rgba(232, 231, 224, .14)", "line2": "rgba(232, 231, 224, .2)", "a1hl": "rgba(209, 189, 25, .35)", "a1half": "rgba(209, 189, 25, .5)", "a1faint": "rgba(209, 189, 25, .12)", "a2hl": "rgba(255, 82, 0, .6)", "a3hl": "rgba(232, 136, 12, .4)", "fghl": "rgba(232, 231, 224, .3)", "pal": ["#d1bd19", "#ff5200", "#ced0c9", "#e8880c", "#ab430b", "#8d881b", "#9aa19a", "#9c6513", "#475851", "#e8880c"], "mode": "dark", "p0": "#d1bd19", "p1": "#ff5200", "p2": "#ced0c9", "p3": "#e8880c", "p4": "#ab430b", "p5": "#8d881b", "p6": "#9aa19a", "p7": "#9c6513", "p8": "#475851", "p9": "#e8880c"};window.WADA={"n": 149, "colours": [{"name": "Olive Ocher", "hex": "#d1bd19"}, {"name": "Orange", "hex": "#ff5200"}, {"name": "Deep Slate Green", "hex": "#0f261f"}]};document.addEventListener('DOMContentLoaded',function(){var w=document.querySelector('.lg,.wrap');if(!w)return;var p=document.createElement('p');p.className='wada-credit';WADA.colours.forEach(function(c){var i=document.createElement('i');i.style.background=c.hex;i.title=c.name;p.append(i);});var a=document.createElement('a');a.href='https://sanzo-wada.dmbk.io/';a.target='_blank';a.rel='noopener';a.textContent='Colours: Sanzo Wada, A Dictionary of Color Combinations, no. '+WADA.n;p.append(a);w.append(p);});</script><!--WADA-THEME-END-->
 </head>
 <body>
 
@@ -143,7 +144,7 @@ a.hl:hover { background: rgba(209, 189, 25, .35); }
   const NS = 'http://www.w3.org/2000/svg';
   const svg = document.getElementById('stage');
   const mk = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.append(e); return e; };
-  const C = { mustard: '#d1bd19', orange: '#ff5200', cream: '#f4efe1', dim: '#3c5a4f', bg: '#0f261f', muted: '#a8b8ae' };
+  const C = { mustard: WC.a1, orange: WC.a2, cream: WC.fg, dim: WC.dim, bg: WC.bg, muted: WC.muted };
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // seeded random so layouts are the same every load
@@ -183,7 +184,7 @@ a.hl:hover { background: rgba(209, 189, 25, .35); }
   const outsG = document.getElementById('outs');
   [['Spotify', '4 playlists saved'], ['Dashboard', 'your private view'], ['Public page', 'new file for GitHub'], ['Message', 'ready to share']].forEach(([t, s], i) => {
     const x = 30 + i * 192;
-    mk('rect', { x, y: 40, width: 168, height: 80, rx: 12, class: 'box', style: 'stroke: rgba(255,82,0,.6)' }, outsG);
+    mk('rect', { x, y: 40, width: 168, height: 80, rx: 12, class: 'box', style: 'stroke: var(--w-a2hl)' }, outsG);
     mk('text', { x: x + 18, y: 74, class: 'lbl' }, outsG).textContent = t;
     mk('text', { x: x + 18, y: 96, class: 'sub' }, outsG).textContent = s;
     mk('path', { class: 'arrow', d: `M${x + 84} 245 L ${x + 84} 126` }, outsG);
